@@ -47,20 +47,6 @@ services:
     volumes:
       - umami-db-data:/var/lib/postgresql/data
   
-  umami:
-    image: ghcr.io/${GITHUB_USERNAME}/${PROJECT_NAME}-umami:latest
-    restart: always
-    depends_on:
-      umami-db:
-        condition: service_healthy
-    env_file: 
-      - ../.env
-    environment:
-      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:-umami_password}@umami-db:5432/umami
-      APP_SECRET: ${UMAMI_APP_SECRET}
-      TRACKER_SCRIPT_NAME: ${UMAMI_TRACKER_SCRIPT_NAME}
-      BASE_PATH: ${UMAMI_BASE_PATH:-/stats}
-
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: always
@@ -77,7 +63,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /root/.docker/config.json:/config.json
-    command: --interval 300 --cleanup lists-api-1 lists-web-1 lists-umami-1
+    command: --interval 300 --cleanup lists-api-1 lists-web-1
 
 volumes:
   pgdata:
